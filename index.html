@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victoria Sallows — Artist & Educator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --surface2: #1a1a1a;
+      --gold: #c9a96e;
+      --gold-light: #e8c98d;
+      --text: #f0ede8;
+      --text-muted: #888880;
+      --border: rgba(201, 169, 110, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.75rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+    nav.scrolled {
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(24px);
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5962_orig.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.22) saturate(0.6);
+      transform: scale(1.08);
+      transition: transform 10s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(8,8,8,0.1) 0%, rgba(8,8,8,0.4) 60%, rgba(8,8,8,0.95) 100%);
+    }
+    .hero-content {
+      position: relative; text-align: center; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 11vw, 10rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 1.1s ease 0.7s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-subtitle {
+      margin-top: 2.25rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.8s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px; height: 64px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.4s ease infinite;
+    }
+
+    /* ── SHARED ── */
+    section { padding: 9rem 0; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 4rem; }
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 3.5rem;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+    .about-left { position: sticky; top: 8rem; }
+    .about-accent {
+      width: 36px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .about-bio {
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+    }
+    .about-statement {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: #ccc9c0;
+    }
+    .about-statement p + p { margin-top: 1.75rem; }
+    .pullquote {
+      margin: 2.75rem 0;
+      padding: 1.75rem 0 1.75rem 2.25rem;
+      border-left: 2px solid var(--gold);
+    }
+    .pullquote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--gold-light);
+    }
+    .pullquote cite {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    /* ── GALLERY ── */
+    #artwork { background: var(--surface); }
+    .filter-bar {
+      display: flex; flex-wrap: wrap;
+      gap: 0.6rem; margin-bottom: 3.5rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.4rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 1px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #050505;
+    }
+
+    .gallery-grid {
+      columns: 4;
+      column-gap: 0.9rem;
+    }
+    @media (max-width: 1200px) { .gallery-grid { columns: 3; } }
+    @media (max-width: 768px)  { .gallery-grid { columns: 2; } }
+    @media (max-width: 480px)  { .gallery-grid { columns: 1; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+    }
+    .gallery-item.hidden { display: none; }
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.3) 50%, transparent 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .gallery-meta {
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 85vw; max-height: 82vh;
+      object-fit: contain;
+      box-shadow: 0 0 120px rgba(201,169,110,0.08);
+    }
+    .lightbox-info {
+      position: absolute;
+      bottom: 2.75rem; left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .lightbox-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .lightbox-info p {
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin-top: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+    .lightbox-close {
+      position: absolute; top: 1.75rem; right: 2rem;
+      background: none; border: none;
+      color: var(--text); font-size: 2.25rem;
+      cursor: pointer; opacity: 0.5;
+      transition: opacity 0.3s;
+      line-height: 1;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ── TEACHING ── */
+    #teaching { background: var(--bg); }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      transition: border-color 0.35s, transform 0.35s;
+    }
+    .quote-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 1.1rem; left: 1.9rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.15;
+    }
+    .quote-card:hover {
+      border-color: rgba(201,169,110,0.45);
+      transform: translateY(-4px);
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      padding-top: 0.75rem;
+    }
+    .quote-author {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── RESEARCH ── */
+    #research { background: var(--surface); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .research-image { position: relative; }
+    .research-image img {
+      width: 100%;
+      filter: saturate(0.5) brightness(0.9);
+      transition: filter 0.6s;
+    }
+    .research-image:hover img { filter: saturate(1) brightness(1); }
+    .research-image::after {
+      content: '';
+      position: absolute;
+      top: 1.25rem; left: 1.25rem; right: -1.25rem; bottom: -1.25rem;
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+    .research-content p {
+      line-height: 1.95;
+      color: #ccc9c0;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-inner { max-width: 640px; }
+    .contact-intro {
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 3.25rem;
+      font-size: 1rem;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.55rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: 1rem 1.25rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { height: 140px; resize: vertical; }
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2.75rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s;
+    }
+    .btn-submit:hover { background: var(--gold); color: #050505; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.25; }
+      50%       { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.25rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      .container { padding: 0 1.5rem; }
+      section { padding: 5rem 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-left { position: static; }
+      .research-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">Victoria Sallows</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#artwork">Artwork</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Portfolio &nbsp;·&nbsp; 2026</p>
+    <h1 class="hero-title">
+      Victoria<br>
+      <em>Sallows</em>
+    </h1>
+    <p class="hero-subtitle">Artist &nbsp;&nbsp;·&nbsp;&nbsp; Educator &nbsp;&nbsp;·&nbsp;&nbsp; Creator</p>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <span class="section-label">About</span>
+        <h2 class="section-title">Artist<br><em>Statement</em></h2>
+        <div class="about-accent"></div>
+        <p class="about-bio">Multidisciplinary artist working across painting, drawing, sculpture, charcoal, watercolor, and architectural study. Dedicated to art as a universal language of expression and human connection.</p>
+      </div>
+      <div class="about-right reveal reveal-delay-2">
+        <div class="about-statement">
+          <p>Art is part of my identity and has been a defining aspect of who I am throughout my life. In having the ability to create art, we have the ability to express our innermost thoughts and feelings.</p>
+
+          <div class="pullquote">
+            <p>"Art is a language . . . It's not a skill . . . It's not something that you just learn to do and put it down. It comes from the heart."</p>
+            <cite>— Wynona Mulcaster</cite>
+          </div>
+
+          <p>Anyone is capable of making art, but they have to be taught how to speak the language. At a very young age I was exposed to art and quickly picked it up as a second language. Art itself is a form of communication — in art, I am able to think creatively about how to interpret my own thoughts and translate them into visuals.</p>
+
+          <p>In Art, I can approach problems in a unique way because I am creating something that didn't exist prior. Art allows us to look at things and think about the meaning behind them. It pushes us to understand the world around us through viewing and making art.</p>
+
+          <p>In my artwork I express myself through subject matter, medium, color, and scale. These portraits capture pieces of how I define myself using multimedia — I have been able to express myself and capture human emotion, not only through the use of facial expressions, but also through the use of color and composition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTWORK GALLERY -->
+<section id="artwork">
+  <div class="container">
+    <span class="section-label reveal">Gallery</span>
+    <h2 class="section-title reveal reveal-delay-1">Selected<br><em>Works</em></h2>
+
+    <div class="filter-bar reveal reveal-delay-2">
+      <button class="filter-btn active" data-filter="all">All Works</button>
+      <button class="filter-btn" data-filter="painting">Painting</button>
+      <button class="filter-btn" data-filter="drawing">Drawing</button>
+      <button class="filter-btn" data-filter="observational">Observational</button>
+      <button class="filter-btn" data-filter="landscape">Landscapes</button>
+      <button class="filter-btn" data-filter="charcoal">Charcoal</button>
+      <button class="filter-btn" data-filter="sculpture">Sculpture</button>
+      <button class="filter-btn" data-filter="watercolor">Watercolor</button>
+      <button class="filter-btn" data-filter="architectural">Architectural</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- PAINTING -->
+      <div class="gallery-item" data-category="painting" data-title="Lola" data-meta="Oil on drawing paper · 8×11">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p55_orig.png" alt="Lola" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Lola</div><div class="gallery-meta">Oil on drawing paper · 8×11</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Fallen Beauty Queen" data-meta="Oil on canvas · 12×24">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5962_orig.jpg" alt="Fallen Beauty Queen" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Fallen Beauty Queen</div><div class="gallery-meta">Oil on canvas · 12×24</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Fallen Beauty Queen — Detail" data-meta="Oil on canvas">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-9244_orig.jpg" alt="Fallen Beauty Queen Detail" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Fallen Beauty Queen — Detail</div><div class="gallery-meta">Oil on canvas</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Blue" data-meta="Acrylic on canvas · 9×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-6301_orig.jpg" alt="Blue" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Blue</div><div class="gallery-meta">Acrylic on canvas · 9×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Grandpa" data-meta="Oil on canvas · 24×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p63_orig.png" alt="Grandpa" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Grandpa</div><div class="gallery-meta">Oil on canvas · 24×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Mixed Media Portrait" data-meta="Mixed media · 9×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5954-jpg_orig.jpg" alt="Mixed Media" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Mixed Media Portrait</div><div class="gallery-meta">Mixed media · 9×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Stare" data-meta="Oil on canvas · 12×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p61_orig.png" alt="Stare" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Stare</div><div class="gallery-meta">Oil on canvas · 12×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Mouth" data-meta="Oil on canvas · 12×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p65_orig.png" alt="Mouth" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Mouth</div><div class="gallery-meta">Oil on canvas · 12×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Cookie" data-meta="Acrylic on canvas · 9×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-6309_orig.jpg" alt="Cookie" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Cookie</div><div class="gallery-meta">Acrylic on canvas · 9×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Painting Study" data-meta="Oil paint">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/dsc03065_orig.jpeg" alt="Painting Study" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Painting Study</div><div class="gallery-meta">Oil paint</div></div>
+      </div>
+      <div class="gallery-item" data-category="painting" data-title="Painting Study II" data-meta="Oil paint">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/dsc02967_orig.jpeg" alt="Painting Study II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Painting Study II</div><div class="gallery-meta">Oil paint</div></div>
+      </div>
+
+      <!-- DRAWING -->
+      <div class="gallery-item" data-category="drawing" data-title="Baci" data-meta="Colored Pencil on paper · 8×11">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5974_orig.jpg" alt="Baci" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Baci</div><div class="gallery-meta">Colored Pencil on paper · 8×11</div></div>
+      </div>
+      <div class="gallery-item" data-category="drawing" data-title="Clown" data-meta="Colored Pencil · 8×11">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p57_orig.png" alt="Clown" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Clown</div><div class="gallery-meta">Colored Pencil · 8×11</div></div>
+      </div>
+      <div class="gallery-item" data-category="drawing" data-title="Bite" data-meta="Colored Pencil · 9×12">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p60-orig_orig.png" alt="Bite" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Bite</div><div class="gallery-meta">Colored Pencil · 9×12</div></div>
+      </div>
+      <div class="gallery-item" data-category="drawing" data-title="Bite — Detail" data-meta="Colored Pencil">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-9240_orig.jpg" alt="Bite Detail" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Bite — Detail</div><div class="gallery-meta">Colored Pencil</div></div>
+      </div>
+
+      <!-- OBSERVATIONAL -->
+      <div class="gallery-item" data-category="observational" data-title="Stuffed" data-meta="Colored Pencil on Paper · 8×11">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p53_orig.png" alt="Stuffed" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Stuffed</div><div class="gallery-meta">Colored Pencil on Paper · 8×11</div></div>
+      </div>
+      <div class="gallery-item" data-category="observational" data-title="Mannequin" data-meta="Colored Pencil on Canson · 18×24">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p54_orig.png" alt="Mannequin" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Mannequin</div><div class="gallery-meta">Colored Pencil on Canson · 18×24</div></div>
+      </div>
+      <div class="gallery-item" data-category="observational" data-title="Observational Study" data-meta="Still life">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5960_orig.jpg" alt="Observational" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Observational Study</div><div class="gallery-meta">Still life</div></div>
+      </div>
+      <div class="gallery-item" data-category="observational" data-title="Observational Study II" data-meta="Still life">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5991_orig.jpg" alt="Observational II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Observational Study II</div><div class="gallery-meta">Still life</div></div>
+      </div>
+      <div class="gallery-item" data-category="observational" data-title="Observational Study III" data-meta="Still life">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5988_orig.jpg" alt="Observational III" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Observational Study III</div><div class="gallery-meta">Still life</div></div>
+      </div>
+      <div class="gallery-item" data-category="observational" data-title="Observational Study IV" data-meta="Still life">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p58-1_orig.png" alt="Observational IV" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Observational Study IV</div><div class="gallery-meta">Still life</div></div>
+      </div>
+
+      <!-- LANDSCAPES -->
+      <div class="gallery-item" data-category="landscape" data-title="Strolling" data-meta="Gouache on canvas · 18×24">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/sallows-victoria-03_orig.jpg" alt="Strolling" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Strolling</div><div class="gallery-meta">Gouache on canvas · 18×24</div></div>
+      </div>
+      <div class="gallery-item" data-category="landscape" data-title="Landscape Study" data-meta="Gouache">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5959_orig.jpg" alt="Landscape" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Landscape Study</div><div class="gallery-meta">Gouache</div></div>
+      </div>
+      <div class="gallery-item" data-category="landscape" data-title="Landscape Study II" data-meta="Gouache">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5982_orig.jpg" alt="Landscape II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Landscape Study II</div><div class="gallery-meta">Gouache</div></div>
+      </div>
+      <div class="gallery-item" data-category="landscape" data-title="Landscape Study III" data-meta="Gouache">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5973_orig.jpg" alt="Landscape III" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Landscape Study III</div><div class="gallery-meta">Gouache</div></div>
+      </div>
+
+      <!-- CHARCOAL -->
+      <div class="gallery-item" data-category="charcoal" data-title="Courtyard" data-meta="Charcoal on newsprint">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/image1_orig.jpg" alt="Courtyard" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Courtyard</div><div class="gallery-meta">Charcoal on newsprint</div></div>
+      </div>
+      <div class="gallery-item" data-category="charcoal" data-title="Still Life" data-meta="Charcoal on newsprint">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/image0_orig.jpg" alt="Still Life" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Still Life</div><div class="gallery-meta">Charcoal on newsprint</div></div>
+      </div>
+      <div class="gallery-item" data-category="charcoal" data-title="Life Drawing" data-meta="Charcoal on newsprint">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p52_orig.png" alt="Life Drawing" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Life Drawing</div><div class="gallery-meta">Charcoal on newsprint</div></div>
+      </div>
+
+      <!-- SCULPTURE -->
+      <div class="gallery-item" data-category="sculpture" data-title="Sculpture" data-meta="Three-dimensional work">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/mg-5932_orig.jpg" alt="Sculpture" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Sculpture</div><div class="gallery-meta">Three-dimensional work</div></div>
+      </div>
+      <div class="gallery-item" data-category="sculpture" data-title="Frog" data-meta="Sculpture">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/frog_orig.jpg" alt="Frog" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Frog</div><div class="gallery-meta">Sculpture</div></div>
+      </div>
+      <div class="gallery-item" data-category="sculpture" data-title="Sculpture Study" data-meta="Three-dimensional work">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-6246_orig.jpg" alt="Sculpture Study" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Sculpture Study</div><div class="gallery-meta">Three-dimensional work</div></div>
+      </div>
+      <div class="gallery-item" data-category="sculpture" data-title="Sculpture Study II" data-meta="Three-dimensional work">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-6230_orig.jpg" alt="Sculpture II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Sculpture Study II</div><div class="gallery-meta">Three-dimensional work</div></div>
+      </div>
+
+      <!-- WATERCOLOR -->
+      <div class="gallery-item" data-category="watercolor" data-title="Watercolor Study" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/screenshot-2025-12-04-230849_orig.png" alt="Watercolor" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Watercolor Study</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+      <div class="gallery-item" data-category="watercolor" data-title="Watercolor Study II" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/screenshot-2025-12-04-230950_orig.png" alt="Watercolor II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Watercolor Study II</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+      <div class="gallery-item" data-category="watercolor" data-title="Watercolor Study III" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/screenshot-2025-12-04-230704_orig.png" alt="Watercolor III" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Watercolor Study III</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+      <div class="gallery-item" data-category="watercolor" data-title="Fruit" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/fruitwatercolor-jpg_orig.jpg" alt="Fruit" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Fruit</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+      <div class="gallery-item" data-category="watercolor" data-title="Watercolor Study IV" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/screenshot-2025-12-04-230830_orig.png" alt="Watercolor IV" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Watercolor Study IV</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+      <div class="gallery-item" data-category="watercolor" data-title="Squirrels" data-meta="Watercolor">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/squirrels-jpg_orig.jpg" alt="Squirrels" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Squirrels</div><div class="gallery-meta">Watercolor</div></div>
+      </div>
+
+      <!-- ARCHITECTURAL -->
+      <div class="gallery-item" data-category="architectural" data-title="Pearl St." data-meta="Watercolors & Design Markers">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/arts397-sallows-v-2020-2_orig.jpg" alt="Pearl St" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Pearl St.</div><div class="gallery-meta">Watercolors & Design Markers</div></div>
+      </div>
+      <div class="gallery-item" data-category="architectural" data-title="Arches" data-meta="Watercolors & Design Markers">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/arts397-sallows-v-2020-1_orig.jpg" alt="Arches" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Arches</div><div class="gallery-meta">Watercolors & Design Markers</div></div>
+      </div>
+      <div class="gallery-item" data-category="architectural" data-title="Sculptures & Buildings" data-meta="Watercolors, Colored Pencils & Design Markers">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-1960_orig.jpg" alt="Buildings" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Sculptures & Buildings</div><div class="gallery-meta">Watercolors, Colored Pencils & Design Markers</div></div>
+      </div>
+      <div class="gallery-item" data-category="architectural" data-title="Ringling Home by the Water" data-meta="Watercolors & Design Markers">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/arts397-sallows-v-2020-3_orig.jpg" alt="Ringling" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Ringling Home by the Water</div><div class="gallery-meta">Watercolors & Design Markers</div></div>
+      </div>
+      <div class="gallery-item" data-category="architectural" data-title="Architectural Study" data-meta="Watercolors">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-1959_orig.jpg" alt="Arch Study" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Architectural Study</div><div class="gallery-meta">Watercolors</div></div>
+      </div>
+      <div class="gallery-item" data-category="architectural" data-title="Architectural Study II" data-meta="Watercolors">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/img-1958_orig.jpg" alt="Arch Study II" loading="lazy">
+        <div class="gallery-overlay"><div class="gallery-title">Architectural Study II</div><div class="gallery-meta">Watercolors</div></div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="container">
+    <span class="section-label reveal">Teaching Philosophy</span>
+    <h2 class="section-title reveal reveal-delay-1">Inspiring<br><em>Voices</em></h2>
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <p class="quote-text">A work of Art can only come from the interior of man. Art is the form of the images formed upon the nerves, heart, brain, and eye of man.</p>
+        <span class="quote-author">Edvard Munch</span>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <p class="quote-text">Art is a language . . . It's not a skill . . . It's not something that you just learn to do and put it down. It comes from the heart.</p>
+        <span class="quote-author">Wynona Mulcaster</span>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <p class="quote-text">I found I could say things with color and shapes that I couldn't say any other way — things I had no words for.</p>
+        <span class="quote-author">Georgia O'Keeffe</span>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">Creativity is the process of having original ideas that have value.</p>
+        <span class="quote-author">Sir Ken Robinson</span>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <p class="quote-text">Quitting is different from stopping. Quitting happens once. Quitting means not starting again — and art is all about starting again.</p>
+        <span class="quote-author">David Bayles</span>
+      </div>
+      <div class="quote-card reveal reveal-delay-2">
+        <p class="quote-text">Inherent in the artistic experience is the capacity to expand your sense of the way the world is or might be.</p>
+        <span class="quote-author">Eric Booth</span>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">I'm open to the possibilities of not knowing, and finding out something new.</p>
+        <span class="quote-author">Maira Kalman</span>
+      </div>
+      <div class="quote-card reveal reveal-delay-1">
+        <p class="quote-text">In the life beyond school, it is the thinking "out of the box," the breaking of boundaries not the coloring within the lines, that carve our individual and collective futures.</p>
+        <span class="quote-author">Jessica Hoffman Davis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="research-grid">
+      <div class="research-image reveal">
+        <img src="https://victoriasallowsart.weebly.com/uploads/9/7/7/0/97709542/p55_orig.png" alt="Research" loading="lazy">
+      </div>
+      <div class="research-content reveal reveal-delay-2">
+        <span class="section-label">Research</span>
+        <h2 class="section-title">Critical<br><em>Inquiry</em></h2>
+        <p>My research explores the intersection of art education, visual communication, and the psychology of creative expression. I am interested in how art functions as a universal language — one that transcends verbal barriers and allows for deeper forms of human understanding.</p>
+        <p>Drawing on the writings of Elliot Eisner, Ken Robinson, and Georgia O'Keeffe, my academic work examines how art education shapes cognitive development, empathy, and the ability to think divergently in a world that increasingly rewards convergent thinking.</p>
+        <p>I believe art education is not a supplement to core learning — it <em>is</em> core learning. The act of making is also the act of thinking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <span class="section-label reveal">Get in Touch</span>
+      <h2 class="section-title reveal reveal-delay-1">Let's<br><em>Connect</em></h2>
+      <p class="contact-intro reveal reveal-delay-2">Whether you're interested in commissioning a piece, discussing teaching opportunities, or simply want to connect — I'd love to hear from you.</p>
+      <form class="reveal reveal-delay-3" onsubmit="return false;">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="hello@example.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project or inquiry..."></textarea>
+        </div>
+        <button class="btn-submit" type="submit">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Victoria Sallows. All rights reserved.</p>
+  <p>Artist &nbsp;·&nbsp; Educator &nbsp;·&nbsp; Creator</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-info">
+    <h3 id="lightboxTitle"></h3>
+    <p id="lightboxMeta"></p>
+  </div>
+</div>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hero bg zoom-in on load
+  const heroBg = document.getElementById('heroBg');
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+  // Hero parallax
+  window.addEventListener('scroll', () => {
+    heroBg.style.transform = `scale(1) translateY(${window.scrollY * 0.28}px)`;
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Gallery filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      galleryItems.forEach(item => {
+        item.classList.toggle('hidden', filter !== 'all' && item.dataset.category !== filter);
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox   = document.getElementById('lightbox');
+  const lbImg      = document.getElementById('lightboxImg');
+  const lbTitle    = document.getElementById('lightboxTitle');
+  const lbMeta     = document.getElementById('lightboxMeta');
+  const lbClose    = document.getElementById('lightboxClose');
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      lbImg.src   = img.src;
+      lbImg.alt   = img.alt;
+      lbTitle.textContent = item.dataset.title || '';
+      lbMeta.textContent  = item.dataset.meta  || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
